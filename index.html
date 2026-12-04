@@ -3,344 +3,581 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>South Bend Sites Co. | Websites for South Bend businesses</title>
-<meta name="description" content="South Bend Sites Co. designs, builds and hosts websites for local businesses in South Bend, Indiana. We build the site first. $99 a month, nothing upfront, cancel any time.">
+<title>South Bend Sites Co. — Websites for South Bend businesses</title>
+<meta name="description" content="We build your website, put it live, and keep it running for $99 a month. Nothing up front. Built for South Bend businesses.">
+<meta name="theme-color" content="#F6F5F2">
 <meta property="og:title" content="South Bend Sites Co.">
-<meta property="og:description" content="Websites for South Bend businesses. We build the site before you pay for it. $99 a month, nothing upfront.">
+<meta property="og:description" content="Your website, built and live, for $99 a month. Nothing up front.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://southbendsites.com">
+<link rel="canonical" href="https://southbendsites.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F0F10'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23F6F5F2' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <style>
-  :root{
-    --ink:#0B0D0B;
-    --ink-soft:#161A16;
-    --paper:#F4F1EA;
-    --accent:#D8FF3E;
-    --muted:#6D6D63;
-    --line:rgba(11,13,11,.14);
-    --line-light:rgba(244,241,234,.18);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--paper);color:var(--ink);
-    font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
-    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-  .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+:root{
+  --paper:#F6F5F2;
+  --paper-2:#EFEEE9;
+  --ink:#0F0F10;
+  --ink-soft:#3A3733;
+  --muted:#6E6A64;
+  --line:#DBD8D1;
+  --line-soft:#E7E5DF;
+  --accent:#E8451F;
+  --dark:#0C0C0D;
+  --max:1160px;
+  --pad:24px;
+  --r:18px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  font-feature-settings:"kern" 1,"liga" 1;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent);color:#fff}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 
-  /* header */
-  header{
-    position:sticky;top:0;z-index:50;background:rgba(244,241,234,.92);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
-  .brand{font-weight:800;letter-spacing:-.03em;font-size:16px;text-decoration:none;white-space:nowrap}
-  .navlinks{display:flex;gap:26px;font-size:14px;font-weight:500}
-  .navlinks a{text-decoration:none;color:var(--muted);transition:color .15s}
-  .navlinks a:hover{color:var(--ink)}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;
-    font-size:14.5px;letter-spacing:-.01em;border:1px solid transparent;
-    transition:transform .15s ease,background .15s ease,color .15s ease;
-  }
-  .btn:hover{transform:translateY(-1px)}
-  .btn-accent{background:var(--accent);color:var(--ink)}
-  .btn-ink{background:var(--ink);color:var(--paper)}
-  .btn-ghost{border-color:var(--line-light);color:var(--paper)}
+/* ---------- type scale ---------- */
+.display{
+  font-size:clamp(2.75rem,7.6vw,6.1rem);
+  line-height:.94;letter-spacing:-.045em;font-weight:600;
+  text-wrap:balance;
+}
+.h2{
+  font-size:clamp(2rem,4.6vw,3.5rem);
+  line-height:1.02;letter-spacing:-.038em;font-weight:600;
+  text-wrap:balance;
+}
+.h3{font-size:clamp(1.25rem,2.1vw,1.5rem);line-height:1.2;letter-spacing:-.02em;font-weight:600}
+.lede{font-size:clamp(1.075rem,1.55vw,1.3rem);line-height:1.5;color:var(--ink-soft);letter-spacing:-.011em;text-wrap:pretty}
+.eyebrow{
+  font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);
+}
 
-  /* hero */
-  .hero{background:var(--ink);color:var(--paper);padding:88px 0 96px;position:relative;overflow:hidden}
-  .hero:after{
-    content:"";position:absolute;inset:auto -10% -55% 40%;height:520px;
-    background:radial-gradient(circle at 50% 50%,rgba(216,255,62,.16),transparent 62%);
-    pointer-events:none;
-  }
-  .eyebrow{
-    display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--accent);margin-bottom:26px;
-  }
-  h1{
-    font-size:clamp(2.6rem,7.2vw,5.1rem);line-height:.98;letter-spacing:-.045em;
-    font-weight:800;margin:0 0 26px;max-width:15ch;
-  }
-  h1 .serif{font-size:1.02em;color:var(--accent);letter-spacing:-.02em}
-  .hero p{font-size:clamp(1rem,1.5vw,1.19rem);color:rgba(244,241,234,.76);max-width:47ch;margin:0 0 36px}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
-  .hero-note{margin-top:30px;font-size:13.5px;color:rgba(244,241,234,.5);letter-spacing:.01em}
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  background:var(--ink);color:var(--paper);
+  font-size:1rem;font-weight:500;letter-spacing:-.01em;
+  padding:15px 26px;border-radius:999px;border:1px solid var(--ink);
+  cursor:pointer;transition:transform .18s var(--ease),background .18s ease,border-color .18s ease;
+  white-space:nowrap;
+}
+.btn:hover{background:#26262a;border-color:#26262a;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn--accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn--accent:hover{background:#d13c19;border-color:#d13c19}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn--ghost:hover{background:transparent;border-color:var(--ink);transform:translateY(-1px)}
+.btn--onDark{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn--onDark:hover{background:#fff;border-color:#fff}
+.btn--ghostOnDark{background:transparent;color:var(--paper);border-color:rgba(246,245,242,.3)}
+.btn--ghostOnDark:hover{background:transparent;border-color:rgba(246,245,242,.75)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
-  /* proof */
-  section{padding:86px 0}
-  .sec-label{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
-  h2{font-size:clamp(1.85rem,4vw,2.9rem);line-height:1.06;letter-spacing:-.035em;font-weight:800;margin:0 0 18px;max-width:20ch}
-  .lead{font-size:1.06rem;color:var(--muted);max-width:58ch;margin:0 0 40px}
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:80;
+  background:color-mix(in srgb,var(--paper) 82%,transparent);
+  backdrop-filter:saturate(180%) blur(16px);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease,background .3s ease;
+}
+.nav.is-stuck{border-bottom-color:var(--line-soft)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.025em;font-size:1.02rem}
+.brand__mark{
+  width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--paper);
+  display:grid;place-items:center;font-family:"Instrument Serif",Georgia,serif;font-size:1.05rem;
+  font-style:normal;line-height:1;padding-bottom:1px;flex:0 0 auto;
+}
+.nav__links{display:none;gap:30px;font-size:.94rem;font-weight:500;color:var(--muted)}
+.nav__links a{transition:color .18s ease}
+.nav__links a:hover{color:var(--ink)}
+.nav__cta{display:none}
+@media(min-width:900px){
+  .nav__links{display:flex}
+  .nav__cta{display:inline-flex}
+}
 
-  .proof-card{
-    display:grid;grid-template-columns:1.15fr 1fr;gap:0;
-    background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
-  }
-  .proof-shot{padding:34px;background:linear-gradient(160deg,#14100D,#2A211A);display:flex;align-items:center}
-  .shot-inner{
-    width:100%;border-radius:10px;background:#FBF8F4;padding:22px;
-    box-shadow:0 22px 50px -22px rgba(0,0,0,.65);
-  }
-  .shot-brand{font-weight:800;font-size:12.5px;letter-spacing:-.02em;color:#14100D;margin-bottom:14px}
-  .shot-h{font-size:19px;line-height:1.14;letter-spacing:-.03em;font-weight:800;color:#14100D;margin:0 0 9px}
-  .shot-p{font-size:11px;line-height:1.5;color:#756D66;margin:0 0 14px}
-  .shot-pill{display:inline-block;background:#C15024;color:#fff;font-size:10px;font-weight:600;padding:6px 11px;border-radius:999px}
-  .proof-body{padding:38px 36px;display:flex;flex-direction:column;justify-content:center}
-  .proof-body h3{font-size:1.35rem;letter-spacing:-.03em;margin:0 0 12px;font-weight:800}
-  .proof-body p{font-size:.98rem;color:var(--muted);margin:0 0 22px}
-  .textlink{
-    font-weight:600;font-size:14.5px;text-decoration:none;border-bottom:2px solid var(--accent);
-    padding-bottom:2px;align-self:flex-start;
-  }
+/* ---------- hero ---------- */
+.hero{padding:clamp(56px,10vw,116px) 0 clamp(52px,7vw,84px);position:relative}
+.hero__grid{display:grid;gap:clamp(32px,5vw,56px)}
+@media(min-width:960px){.hero__grid{grid-template-columns:1fr;max-width:15ch}}
+.hero .display{max-width:14ch}
+.hero__sub{margin-top:clamp(22px,3vw,32px);max-width:46ch}
+.hero__actions{margin-top:clamp(28px,3.5vw,38px);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero__meta{
+  margin-top:clamp(30px,4vw,44px);padding-top:22px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:8px 26px;font-size:.9rem;color:var(--muted);
+}
+.hero__meta span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.dot--live{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
 
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 26px}
-  .step-n{
-    width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--accent);
-    display:grid;place-items:center;font-size:13px;font-weight:700;margin-bottom:18px;
-  }
-  .step h3{font-size:1.08rem;letter-spacing:-.025em;margin:0 0 9px;font-weight:700}
-  .step p{font-size:.94rem;color:var(--muted);margin:0;line-height:1.55}
+/* ---------- proof strip ---------- */
+.strip{background:var(--paper-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.strip__in{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line-soft)}
+@media(min-width:760px){.strip__in{grid-template-columns:repeat(3,1fr)}}
+.strip__cell{background:var(--paper-2);padding:clamp(24px,3.4vw,34px) 0}
+@media(min-width:760px){.strip__cell{padding:clamp(24px,3.4vw,34px) clamp(18px,2.6vw,30px)}.strip__cell:first-child{padding-left:0}}
+.strip__num{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:600;letter-spacing:-.035em;line-height:1}
+.strip__lbl{margin-top:7px;font-size:.92rem;color:var(--muted);letter-spacing:-.005em}
 
-  /* included */
-  .dark{background:var(--ink);color:var(--paper)}
-  .dark .sec-label{color:rgba(244,241,234,.5)}
-  .dark h2{color:var(--paper)}
-  .dark .lead{color:rgba(244,241,234,.62)}
-  .inc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 40px}
-  .inc{display:flex;gap:14px;padding:17px 0;border-bottom:1px solid var(--line-light);font-size:.99rem}
-  .inc span.tick{color:var(--accent);font-weight:700;flex-shrink:0;line-height:1.6}
+/* ---------- sections ---------- */
+section{padding:clamp(64px,10vw,132px) 0}
+.sec__head{max-width:34ch}
+.sec__head .eyebrow{margin-bottom:clamp(16px,2vw,22px)}
+.sec__head .h2 + p{margin-top:clamp(18px,2.4vw,26px)}
 
-  /* pricing */
-  .price-card{
-    background:#fff;border:1px solid var(--line);border-radius:20px;
-    padding:44px 40px;max-width:520px;margin:0 auto;text-align:center;
-  }
-  .price-tag{font-size:3.4rem;font-weight:800;letter-spacing:-.05em;line-height:1;margin:0}
-  .price-tag small{font-size:1rem;font-weight:500;letter-spacing:-.01em;color:var(--muted)}
-  .price-sub{font-size:.95rem;color:var(--muted);margin:14px 0 26px}
-  .price-list{list-style:none;padding:0;margin:0 0 30px;text-align:left}
-  .price-list li{display:flex;gap:12px;padding:9px 0;font-size:.96rem;border-bottom:1px solid var(--line)}
-  .price-list li:last-child{border-bottom:0}
-  .price-list .tick{color:#1F7A3D;font-weight:700}
+/* ---------- work / dark panel ---------- */
+.work{background:var(--dark);color:var(--paper)}
+.work .eyebrow{color:rgba(246,245,242,.5)}
+.work .lede{color:rgba(246,245,242,.68)}
+.work__grid{display:grid;gap:clamp(36px,5vw,64px);align-items:center}
+@media(min-width:1000px){.work__grid{grid-template-columns:1fr 1.18fr;gap:clamp(40px,5vw,80px)}}
 
-  /* faq */
-  .faq{max-width:760px}
-  details{border-bottom:1px solid var(--line);padding:20px 0}
-  summary{
-    cursor:pointer;font-weight:600;font-size:1.02rem;letter-spacing:-.02em;
-    list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;
-  }
-  summary::-webkit-details-marker{display:none}
-  summary:after{content:"+";font-size:1.3rem;color:var(--muted);font-weight:400;flex-shrink:0}
-  details[open] summary:after{content:"\2013"}
-  details p{margin:14px 0 0;color:var(--muted);font-size:.97rem;max-width:62ch}
+/* browser frame */
+.frame{
+  border-radius:12px;overflow:hidden;background:#1A1A1C;
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.75),0 12px 30px -12px rgba(0,0,0,.5);
+}
+.frame__bar{
+  display:flex;align-items:center;gap:8px;padding:11px 14px;
+  background:#17171A;border-bottom:1px solid rgba(255,255,255,.07);
+}
+.frame__dots{display:flex;gap:6px;flex:0 0 auto}
+.frame__dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16);display:block}
+.frame__url{
+  flex:1;text-align:center;font-size:.72rem;letter-spacing:.01em;
+  color:rgba(246,245,242,.42);background:rgba(255,255,255,.05);
+  border-radius:6px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.frame img{width:100%;height:auto}
+.frame--phone{
+  width:clamp(132px,20vw,168px);border-radius:22px;padding:7px;background:#1A1A1C;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 8px 20px -8px rgba(0,0,0,.6);
+}
+.frame--phone .frame__notch{
+  position:absolute;left:50%;transform:translateX(-50%);top:12px;
+  width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.14);
+}
+.frame--phone img{border-radius:16px}
+.work__devices{position:relative}
+.work__phone{
+  position:absolute;right:-8px;bottom:-26px;
+  display:none;
+}
+@media(min-width:560px){.work__phone{display:block}}
 
-  /* contact */
-  .contact{background:var(--ink);color:var(--paper);text-align:center;padding:100px 0}
-  .contact h2{margin:0 auto 16px;max-width:22ch;color:var(--paper)}
-  .contact p{color:rgba(244,241,234,.62);margin:0 0 32px;font-size:1.02rem}
-  .phone-big{
-    display:inline-block;font-size:clamp(1.5rem,4vw,2.4rem);font-weight:800;
-    letter-spacing:-.04em;text-decoration:none;color:var(--accent);margin-bottom:10px;
-  }
-  .area{font-size:13.5px;color:rgba(244,241,234,.42);margin-top:26px}
+.work__stats{
+  margin-top:clamp(32px,4vw,44px);display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:rgba(255,255,255,.1);
+}
+@media(min-width:620px){.work__stats{grid-template-columns:repeat(4,1fr)}}
+.work__stat{background:var(--dark);padding:18px 0}
+@media(min-width:620px){.work__stat{padding:18px 16px}.work__stat:first-child{padding-left:0}}
+.work__stat b{display:block;font-size:clamp(1.15rem,2vw,1.45rem);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.work__stat span{display:block;margin-top:4px;font-size:.8rem;color:rgba(246,245,242,.5);letter-spacing:.01em}
+.work__note{
+  margin-top:clamp(28px,3.5vw,36px);font-size:.95rem;color:rgba(246,245,242,.55);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.work__note a{color:var(--paper);border-bottom:1px solid rgba(246,245,242,.3);padding-bottom:1px;transition:border-color .18s ease}
+.work__note a:hover{border-color:var(--paper)}
 
-  /* footer */
-  footer{background:var(--ink);color:rgba(244,241,234,.5);padding:30px 0 40px;border-top:1px solid var(--line-light);font-size:13px}
-  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
-  .foot strong{color:var(--paper);font-weight:700;letter-spacing:-.02em}
+/* ---------- steps ---------- */
+.steps{margin-top:clamp(38px,5vw,58px);display:grid;gap:clamp(28px,3.6vw,44px)}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr);gap:clamp(28px,3vw,48px)}}
+.step{position:relative;padding-top:26px;border-top:1px solid var(--line)}
+.step__n{
+  font-family:"Instrument Serif",Georgia,serif;font-style:italic;
+  font-size:clamp(1.5rem,2.4vw,1.85rem);line-height:1;color:var(--accent);
+  display:block;margin-bottom:14px;
+}
+.step h3{margin-bottom:10px}
+.step p{color:var(--muted);font-size:1rem;line-height:1.55}
 
-  @media (max-width:860px){
-    .proof-card{grid-template-columns:1fr}
-    .proof-shot{padding:28px}
-    .steps{grid-template-columns:1fr}
-    .inc-grid{grid-template-columns:1fr}
-    .navlinks{display:none}
-    .hero{padding:64px 0 72px}
-    section{padding:64px 0}
-    .price-card{padding:34px 24px}
-    .contact{padding:72px 0}
-    h1{max-width:none}
-  }
-  @media (max-width:480px){
-    .wrap{padding:0 18px}
-    .nav{height:60px;gap:10px}
-    .brand{font-size:14.5px}
-    .btn{padding:10px 14px;font-size:13px}
-    .hero{padding:52px 0 62px}
-    .proof-body{padding:26px 22px}
-    .proof-shot{padding:20px}
-    .step{padding:24px 20px}
-    .price-tag{font-size:2.9rem}
-    .contact h2{font-size:1.7rem}
-    .phone-big{font-size:1.45rem}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{transition:none!important;scroll-behavior:auto!important}
-  }
+/* ---------- included grid ---------- */
+.inc{margin-top:clamp(38px,5vw,56px);display:grid;gap:0;border-top:1px solid var(--line)}
+@media(min-width:760px){.inc{grid-template-columns:1fr 1fr}}
+.inc__item{padding:clamp(24px,3vw,32px) 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){
+  .inc__item{padding:clamp(26px,3vw,34px) clamp(22px,3vw,36px)}
+  .inc__item:nth-child(odd){padding-left:0;border-right:1px solid var(--line)}
+  .inc__item:nth-child(even){padding-right:0}
+}
+.inc__item h3{font-size:1.05rem;letter-spacing:-.015em;margin-bottom:7px;font-weight:600}
+.inc__item p{color:var(--muted);font-size:.97rem;line-height:1.5;max-width:38ch}
+
+/* ---------- pricing ---------- */
+.price{background:var(--paper-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.price__grid{display:grid;gap:clamp(34px,5vw,64px);align-items:center}
+@media(min-width:940px){.price__grid{grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px)}}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(30px,4vw,44px);
+  box-shadow:0 24px 50px -34px rgba(15,15,16,.28);
+}
+.card__row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.card__amt{display:flex;align-items:baseline;gap:6px}
+.card__amt b{font-size:clamp(3rem,6.4vw,4.2rem);font-weight:600;letter-spacing:-.05em;line-height:.9}
+.card__amt span{font-size:1rem;color:var(--muted);letter-spacing:-.01em}
+.card__tag{
+  font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);
+  border-radius:999px;padding:6px 12px;white-space:nowrap;
+}
+.card ul{list-style:none;padding:0;margin:clamp(26px,3vw,32px) 0 0;display:grid;gap:13px}
+.card li{display:flex;gap:11px;align-items:flex-start;font-size:.98rem;line-height:1.45}
+.tick{
+  flex:0 0 18px;height:18px;border-radius:50%;background:var(--ink);color:var(--paper);
+  display:grid;place-items:center;font-size:9px;margin-top:3px;
+}
+.card .btn{width:100%;margin-top:clamp(26px,3vw,32px);padding:17px 26px}
+.card__fine{margin-top:14px;text-align:center;font-size:.82rem;color:var(--muted)}
+
+/* ---------- close ---------- */
+.close{background:var(--dark);color:var(--paper);text-align:center}
+.close .h2{max-width:22ch;margin:0 auto;font-size:clamp(2.1rem,6vw,4.4rem)}
+.close .lede{color:rgba(246,245,242,.62);max-width:44ch;margin:clamp(20px,2.6vw,28px) auto 0}
+.close__actions{
+  margin-top:clamp(30px,4vw,42px);display:flex;flex-wrap:wrap;gap:12px;justify-content:center;
+}
+.close__tel{
+  display:inline-block;margin-top:clamp(34px,4.4vw,48px);
+  font-size:clamp(1.5rem,4.4vw,2.6rem);font-weight:600;letter-spacing:-.045em;line-height:1;
+  transition:color .2s ease;
+}
+.close__tel:hover{color:var(--accent)}
+
+/* ---------- footer ---------- */
+.foot{padding:clamp(48px,6vw,68px) 0 clamp(34px,4vw,44px);font-size:.92rem;color:var(--muted)}
+.foot__grid{display:grid;gap:32px}
+@media(min-width:800px){.foot__grid{grid-template-columns:1.6fr 1fr 1fr}}
+.foot__brand{font-weight:600;color:var(--ink);font-size:1rem;letter-spacing:-.025em;display:flex;align-items:center;gap:10px}
+.foot__addr{margin-top:12px;line-height:1.55;max-width:26ch}
+.foot h4{
+  font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink);margin:0 0 14px;
+}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.foot a{transition:color .18s ease}
+.foot a:hover{color:var(--ink)}
+.foot__legal{
+  margin-top:clamp(40px,5vw,56px);padding-top:22px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;
+  font-size:.82rem;color:var(--muted);
+}
+
+/* ---------- mobile sticky call bar ---------- */
+.callbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:90;
+  display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--paper) 90%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line-soft);
+  transform:translateY(120%);transition:transform .34s var(--ease);
+}
+.callbar.is-up{transform:translateY(0)}
+.callbar .btn{flex:1;padding:14px 10px;font-size:.95rem}
+@media(min-width:900px){.callbar{display:none}}
+
+/* ---------- mobile tap targets ---------- */
+@media(max-width:899px){
+  .foot ul{gap:0}
+  .foot a{display:inline-flex;align-items:center;min-height:44px}
+  .work__note a{display:inline-flex;align-items:center;min-height:44px;padding-bottom:0;border-bottom:0}
+  .work__note a::after{content:"";display:block}
+  .foot__legal{margin-top:28px}
+}
+@media(max-width:520px){
+  :root{--pad:20px}
+  .hero__actions .btn{flex:1 1 auto;justify-content:center}
+}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .callbar{transition:none}
+}
 </style>
 </head>
 <body>
+<a href="#main" style="position:absolute;left:-9999px;top:0" onfocus="this.style.left='16px';this.style.top='16px';this.style.zIndex='200';this.style.background='#0F0F10';this.style.color='#F6F5F2';this.style.padding='12px 18px';this.style.borderRadius='8px'" onblur="this.style.left='-9999px'">Skip to content</a>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top">South Bend Sites Co.</a>
-    <nav class="navlinks">
-      <a href="#work">Work</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top">
+      <span class="brand__mark" aria-hidden="true">S</span>
+      South Bend Sites Co.
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#work">The work</a>
       <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact">Contact</a>
+      <a href="#included">What you get</a>
+      <a href="#price">Pricing</a>
     </nav>
-    <a class="btn btn-ink" href="tel:+15856394806">(585) 639-4806</a>
+    <a class="btn nav__cta" href="sms:+15856394806?&amp;body=Hi%20South%20Bend%20Sites%2C%20I%27d%20like%20a%20website%20for%20my%20business.">Text us</a>
   </div>
 </header>
 
-<div id="top" class="hero">
-  <div class="wrap">
-    <span class="eyebrow">South Bend, Indiana</span>
-    <h1>We build the site <span class="serif">before</span> you pay for it.</h1>
-    <p>Custom websites for South Bend businesses that don't have one. We build it, put it live, and send you the link. You decide after you've seen it.</p>
-    <div class="cta-row">
-      <a class="btn btn-accent" href="#work">See one we built</a>
-      <a class="btn btn-ghost" href="sms:+15856394806">Text us</a>
-    </div>
-    <div class="hero-note">$99 a month. Nothing upfront. No contract. Cancel any time.</div>
-  </div>
-</div>
+<main id="main">
 
-<section id="work">
-  <div class="wrap">
-    <div class="sec-label">Proof</div>
-    <h2>Look at one before you decide.</h2>
-    <p class="lead">Black Oak Heating &amp; Cooling had no website at all. We built this, and it's live right now. Real business, real phone number, real services. Open it on your phone and see what $99 a month actually buys.</p>
-    <div class="proof-card">
-      <div class="proof-shot">
-        <div class="shot-inner">
-          <div class="shot-brand">Black Oak Heating &amp; Cooling</div>
-          <p class="shot-h">No heat? We can be there today.</p>
-          <p class="shot-p">Furnace and AC repair across South Bend and Mishawaka. Same day service, honest pricing.</p>
-          <span class="shot-pill">Call (574) 413-8552</span>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1 class="display">The website your business should have had <span class="serif">years ago.</span></h1>
+      <p class="hero__sub lede">We design it, build it, and put it live. You pay $99 a month once you have seen it working. Nothing up front, cancel whenever.</p>
+      <div class="hero__actions">
+        <a class="btn btn--accent" href="#work">See a live one</a>
+        <a class="btn btn--ghost" href="sms:+15856394806?&amp;body=Hi%20South%20Bend%20Sites%2C%20I%27d%20like%20a%20website%20for%20my%20business.">Text (585) 639-4806</a>
+      </div>
+      <div class="hero__meta">
+        <span><i class="dot dot--live"></i>South Bend, Indiana</span>
+        <span>Built in days, not months</span>
+        <span>Live before you pay</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <div class="strip__in">
+        <div class="strip__cell rv"><div class="strip__num">$0</div><div class="strip__lbl">To get started</div></div>
+        <div class="strip__cell rv" style="--d:.08s"><div class="strip__num">2 days</div><div class="strip__lbl">Typical build time</div></div>
+        <div class="strip__cell rv" style="--d:.16s"><div class="strip__num">$99<span style="font-size:.6em;font-weight:500;letter-spacing:0">/mo</span></div><div class="strip__lbl">Everything included</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="work__grid">
+        <div>
+          <p class="eyebrow rv">The work</p>
+          <h2 class="h2 rv" style="--d:.06s;margin-top:clamp(16px,2vw,22px)">This one went live this week. For free, before anyone paid.</h2>
+          <p class="lede rv" style="--d:.12s;margin-top:clamp(18px,2.4vw,26px)">Black Oak Heating &amp; Cooling had five stars, ten reviews, and no website at all. We built the site first and showed them. That is the whole pitch.</p>
+          <div class="work__stats rv" style="--d:.18s">
+            <div class="work__stat"><b>5.0</b><span>Google rating</span></div>
+            <div class="work__stat"><b>10</b><span>Reviews</span></div>
+            <div class="work__stat"><b>24/7</b><span>Availability</span></div>
+            <div class="work__stat"><b>2 days</b><span>Build time</span></div>
+          </div>
+          <p class="work__note rv" style="--d:.24s">
+            <a href="https://steve8g.github.io/local-sites/black-oak-heating/" target="_blank" rel="noopener">Open the live site</a>
+            <span>South Bend, IN</span>
+          </p>
+        </div>
+        <div class="work__devices rv" style="--d:.1s">
+          <div class="frame">
+            <div class="frame__bar">
+              <span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="frame__url">blackoakheating.com</span>
+            </div>
+            <img src="assets/black-oak-desktop.jpg" width="1440" height="900" alt="The Black Oak Heating and Cooling website, live, showing a phone number and a text for a quote button." loading="eager" fetchpriority="high">
+          </div>
+          <div class="frame frame--phone work__phone">
+            <span class="frame__notch" aria-hidden="true"></span>
+            <img src="assets/black-oak-mobile.jpg" width="390" height="844" alt="The same Black Oak site on a phone." loading="lazy">
+          </div>
         </div>
       </div>
-      <div class="proof-body">
-        <h3>Black Oak Heating &amp; Cooling</h3>
-        <p>A live site built for a South Bend HVAC company that was invisible online. Phone first, built for a thumb, no clutter.</p>
-        <a class="textlink" href="https://steve8g.github.io/local-sites/black-oak-heating/">Open the live site &rarr;</a>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2">Three steps. No deposit, no deck, no discovery call.</h2>
+      </div>
+      <div class="steps">
+        <div class="step rv">
+          <span class="step__n">01</span>
+          <h3 class="h3">We build it first</h3>
+          <p>You tell us the business name. We design and build a real site with your services, your phone number and your hours. It takes days.</p>
+        </div>
+        <div class="step rv" style="--d:.08s">
+          <span class="step__n">02</span>
+          <h3 class="h3">You look at it</h3>
+          <p>We send you the link. If something is wrong, we fix it. Nothing is charged and nothing is public with your name on it until you say yes.</p>
+        </div>
+        <div class="step rv" style="--d:.16s">
+          <span class="step__n">03</span>
+          <h3 class="h3">It goes live and you pay monthly</h3>
+          <p>$99 a month, starting the day it launches on your domain. Hosting, the security certificate, edits and fixes are all included.</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="how">
-  <div class="wrap">
-    <div class="sec-label">How it works</div>
-    <h2>Three steps. No meetings.</h2>
-    <div class="steps">
-      <article class="step">
-        <div class="step-n">1</div>
-        <h3>We build it</h3>
-        <p>We find a business in town that needs a site, build one, and put it live. No deposit, no meeting, no risk to you.</p>
-      </article>
-      <article class="step">
-        <div class="step-n">2</div>
-        <h3>You look at it</h3>
-        <p>You get the link. Open it on your phone. If it does the job, we talk. If it doesn't, nothing happens and you owe nothing.</p>
-      </article>
-      <article class="step">
-        <div class="step-n">3</div>
-        <h3>It stays live</h3>
-        <p>$99 a month covers hosting, security, and edits when your hours or prices change. Stop paying and it comes down.</p>
-      </article>
+  <section id="included" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <p class="eyebrow">What you get</p>
+        <h2 class="h2">Everything a small business actually needs. Nothing it does not.</h2>
+      </div>
+      <div class="inc">
+        <div class="inc__item rv">
+          <h3>Designed for you, not a template</h3>
+          <p>Your colors, your services, your photos. Not a theme with the name swapped out.</p>
+        </div>
+        <div class="inc__item rv" style="--d:.06s">
+          <h3>Built phone first</h3>
+          <p>Most people will find you on a phone. We test it on real phone widths before it ships.</p>
+        </div>
+        <div class="inc__item rv" style="--d:.12s">
+          <h3>Ready for Google</h3>
+          <p>Titles, descriptions, hours, service area and a map so people can actually find you.</p>
+        </div>
+        <div class="inc__item rv" style="--d:.18s">
+          <h3>One tap to call or text</h3>
+          <p>Your number is the loudest thing on the page. No contact form for someone to abandon.</p>
+        </div>
+        <div class="inc__item rv" style="--d:.24s">
+          <h3>Hosting and security included</h3>
+          <p>Fast hosting, HTTPS, and uptime handled by us. You never touch a control panel.</p>
+        </div>
+        <div class="inc__item rv" style="--d:.3s">
+          <h3>Edits whenever you need them</h3>
+          <p>New service, new hours, new number. Text us and it is done, no hourly invoice.</p>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="dark">
-  <div class="wrap">
-    <div class="sec-label">What you get</div>
-    <h2>A real site, not a template with your logo dropped in.</h2>
-    <p class="lead">Most local business sites fail because they're built for a desktop and written by someone who has never spoken to a customer. Ours are built for a phone and written in plain language.</p>
-    <div class="inc-grid">
-      <div class="inc"><span class="tick">&#10003;</span><span>A custom design built around your business</span></div>
-      <div class="inc"><span class="tick">&#10003;</span><span>Fast on a phone, where nearly everyone finds you</span></div>
-      <div class="inc"><span class="tick">&#10003;</span><span>Your services, hours and service area in plain words</span></div>
-      <div class="inc"><span class="tick">&#10003;</span><span>Click to call and click to text in one tap</span></div>
-      <div class="inc"><span class="tick">&#10003;</span><span>Edits included when your hours or prices change</span></div>
-      <div class="inc"><span class="tick">&#10003;</span><span>Hosting and security handled for you</span></div>
+  <section class="price" id="price">
+    <div class="wrap">
+      <div class="price__grid">
+        <div class="sec__head rv">
+          <p class="eyebrow">Pricing</p>
+          <h2 class="h2">One price. No setup fee, no contract, no surprises.</h2>
+          <p class="lede">You pay after you have seen the site, not before. If you cancel, we take it down and you keep your domain.</p>
+        </div>
+        <div class="card rv" style="--d:.08s">
+          <div class="card__row">
+            <div class="card__amt"><b>$99</b><span>per month</span></div>
+            <span class="card__tag">Cancel anytime</span>
+          </div>
+          <ul>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><span>A custom website designed and built for your business</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><span>Hosting, HTTPS and uptime included</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><span>Unlimited text and phone edits</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><span>Google ready with hours, service area and map</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><span>Nothing to pay until the site is live</span></li>
+          </ul>
+          <a class="btn btn--accent" href="https://buy.stripe.com/aFaeVd3D07fU1zc1NIdjO00">Start my website</a>
+          <p class="card__fine">Secure checkout through Stripe. Cancel from the receipt.</p>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="pricing">
-  <div class="wrap">
-    <div class="sec-label" style="text-align:center">Pricing</div>
-    <h2 style="text-align:center;margin-left:auto;margin-right:auto;max-width:24ch">One price. No surprises.</h2>
-    <div class="price-card">
-      <p class="price-tag">$99<small> / month</small></p>
-      <p class="price-sub">Nothing to start. No setup fee. No contract.</p>
-      <ul class="price-list">
-        <li><span class="tick">&#10003;</span><span>Design, build and launch at no cost</span></li>
-        <li><span class="tick">&#10003;</span><span>Hosting and SSL included</span></li>
-        <li><span class="tick">&#10003;</span><span>Unlimited edits to text, hours and prices</span></li>
-        <li><span class="tick">&#10003;</span><span>Cancel any time, no penalty</span></li>
-      </ul>
-      <a class="btn btn-accent" href="tel:+15856394806" style="width:100%">Call or text (585) 639-4806</a>
+  <section class="close">
+    <div class="wrap">
+      <h2 class="h2 rv">Let's see what yours could look like.</h2>
+      <p class="lede rv" style="--d:.06s">Tell us the business name and we will build the first version. You will have a link to look at in a couple of days.</p>
+      <div class="close__actions rv" style="--d:.12s">
+        <a class="btn btn--onDark" href="sms:+15856394806?&amp;body=Hi%20South%20Bend%20Sites%2C%20my%20business%20is%20">Text us now</a>
+        <a class="btn btn--ghostOnDark" href="mailto:hello@southbendsites.com?subject=Website%20for%20my%20business">Email us</a>
+      </div>
+      <a class="close__tel rv" style="--d:.18s" href="tel:+15856394806">(585) 639-4806</a>
     </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="wrap faq">
-    <div class="sec-label">Questions</div>
-    <h2>The things people ask.</h2>
-    <details>
-      <summary>Do I own the website?</summary>
-      <p>The words, photos and information are yours. We host and maintain the site for as long as you're a customer, and if you ever leave, you can take your content with you.</p>
-    </details>
-    <details>
-      <summary>What if I already have a website?</summary>
-      <p>Then we're probably not a fit. We build for businesses that don't have one yet, because that's where we can do the most good.</p>
-    </details>
-    <details>
-      <summary>How fast does it happen?</summary>
-      <p>Days, not weeks. Most sites are live within a week of us deciding to build one for you.</p>
-    </details>
-    <details>
-      <summary>What if I need changes later?</summary>
-      <p>Included. Text us with what changed and it gets done.</p>
-    </details>
-    <details>
-      <summary>Can I cancel?</summary>
-      <p>Any time. There's no contract, and the site comes down when you stop paying.</p>
-    </details>
-  </div>
-</section>
+</main>
 
-<div class="contact" id="contact">
+<footer class="foot">
   <div class="wrap">
-    <h2>Let's get your business a website.</h2>
-    <p>Call or text. You'll get a real answer about whether this makes sense for you.</p>
-    <a class="phone-big" href="tel:+15856394806">(585) 639-4806</a>
-    <div><a class="btn btn-accent" href="sms:+15856394806">Send a text</a></div>
-    <div class="area">Serving South Bend, Mishawaka, Granger, Elkhart and the surrounding area.</div>
-  </div>
-</div>
-
-<footer>
-  <div class="wrap foot">
-    <span><strong>South Bend Sites Co.</strong> &nbsp; Websites for local businesses in northern Indiana.</span>
-    <span><a href="tel:+15856394806" style="text-decoration:none">(585) 639-4806</a></span>
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand"><span class="brand__mark" aria-hidden="true">S</span>South Bend Sites Co.</div>
+        <p class="foot__addr">Websites for local businesses.<br>South Bend, Indiana</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+15856394806">(585) 639-4806</a></li>
+          <li><a href="mailto:hello@southbendsites.com">hello@southbendsites.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="#work">The work</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#price">Pricing</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <span>&copy; <span id="yr">2026</span> South Bend Sites Co.</span>
+      <span>South Bend, Indiana</span>
+    </div>
   </div>
 </footer>
 
+<div class="callbar" id="callbar" aria-hidden="true">
+  <a class="btn" href="tel:+15856394806">Call</a>
+  <a class="btn btn--accent" href="sms:+15856394806?&amp;body=Hi%20South%20Bend%20Sites%2C%20my%20business%20is%20">Text us</a>
+</div>
+
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  var bar = document.getElementById('callbar');
+  var yr  = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  var last = 0;
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    nav.classList.toggle('is-stuck', y > 8);
+    if (bar){
+      var show = y > 520;
+      bar.classList.toggle('is-up', show);
+      bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+    }
+    last = y;
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var els = document.querySelectorAll('.rv');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)){
+    els.forEach(function(e){ e.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){
+        var d = en.target.style.getPropertyValue('--d') || '0s';
+        en.target.style.transitionDelay = d;
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  }, {rootMargin:'0px 0px -12% 0px', threshold:0.08});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
 </body>
 </html>
