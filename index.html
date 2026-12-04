@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>South Bend Sites Co. | Websites for South Bend businesses</title>
+<meta name="description" content="South Bend Sites Co. designs, builds and hosts websites for local businesses in South Bend, Indiana. We build the site first. $99 a month, nothing upfront, cancel any time.">
+<meta property="og:title" content="South Bend Sites Co.">
+<meta property="og:description" content="Websites for South Bend businesses. We build the site before you pay for it. $99 a month, nothing upfront.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0D0B;
+    --ink-soft:#161A16;
+    --paper:#F4F1EA;
+    --accent:#D8FF3E;
+    --muted:#6D6D63;
+    --line:rgba(11,13,11,.14);
+    --line-light:rgba(244,241,234,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(244,241,234,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .brand{font-weight:800;letter-spacing:-.03em;font-size:16px;text-decoration:none;white-space:nowrap}
+  .navlinks{display:flex;gap:26px;font-size:14px;font-weight:500}
+  .navlinks a{text-decoration:none;color:var(--muted);transition:color .15s}
+  .navlinks a:hover{color:var(--ink)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;
+    font-size:14.5px;letter-spacing:-.01em;border:1px solid transparent;
+    transition:transform .15s ease,background .15s ease,color .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-accent{background:var(--accent);color:var(--ink)}
+  .btn-ink{background:var(--ink);color:var(--paper)}
+  .btn-ghost{border-color:var(--line-light);color:var(--paper)}
+
+  /* hero */
+  .hero{background:var(--ink);color:var(--paper);padding:88px 0 96px;position:relative;overflow:hidden}
+  .hero:after{
+    content:"";position:absolute;inset:auto -10% -55% 40%;height:520px;
+    background:radial-gradient(circle at 50% 50%,rgba(216,255,62,.16),transparent 62%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:26px;
+  }
+  h1{
+    font-size:clamp(2.6rem,7.2vw,5.1rem);line-height:.98;letter-spacing:-.045em;
+    font-weight:800;margin:0 0 26px;max-width:15ch;
+  }
+  h1 .serif{font-size:1.02em;color:var(--accent);letter-spacing:-.02em}
+  .hero p{font-size:clamp(1rem,1.5vw,1.19rem);color:rgba(244,241,234,.76);max-width:47ch;margin:0 0 36px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-note{margin-top:30px;font-size:13.5px;color:rgba(244,241,234,.5);letter-spacing:.01em}
+
+  /* proof */
+  section{padding:86px 0}
+  .sec-label{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  h2{font-size:clamp(1.85rem,4vw,2.9rem);line-height:1.06;letter-spacing:-.035em;font-weight:800;margin:0 0 18px;max-width:20ch}
+  .lead{font-size:1.06rem;color:var(--muted);max-width:58ch;margin:0 0 40px}
+
+  .proof-card{
+    display:grid;grid-template-columns:1.15fr 1fr;gap:0;
+    background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  }
+  .proof-shot{padding:34px;background:linear-gradient(160deg,#14100D,#2A211A);display:flex;align-items:center}
+  .shot-inner{
+    width:100%;border-radius:10px;background:#FBF8F4;padding:22px;
+    box-shadow:0 22px 50px -22px rgba(0,0,0,.65);
+  }
+  .shot-brand{font-weight:800;font-size:12.5px;letter-spacing:-.02em;color:#14100D;margin-bottom:14px}
+  .shot-h{font-size:19px;line-height:1.14;letter-spacing:-.03em;font-weight:800;color:#14100D;margin:0 0 9px}
+  .shot-p{font-size:11px;line-height:1.5;color:#756D66;margin:0 0 14px}
+  .shot-pill{display:inline-block;background:#C15024;color:#fff;font-size:10px;font-weight:600;padding:6px 11px;border-radius:999px}
+  .proof-body{padding:38px 36px;display:flex;flex-direction:column;justify-content:center}
+  .proof-body h3{font-size:1.35rem;letter-spacing:-.03em;margin:0 0 12px;font-weight:800}
+  .proof-body p{font-size:.98rem;color:var(--muted);margin:0 0 22px}
+  .textlink{
+    font-weight:600;font-size:14.5px;text-decoration:none;border-bottom:2px solid var(--accent);
+    padding-bottom:2px;align-self:flex-start;
+  }
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 26px}
+  .step-n{
+    width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--accent);
+    display:grid;place-items:center;font-size:13px;font-weight:700;margin-bottom:18px;
+  }
+  .step h3{font-size:1.08rem;letter-spacing:-.025em;margin:0 0 9px;font-weight:700}
+  .step p{font-size:.94rem;color:var(--muted);margin:0;line-height:1.55}
+
+  /* included */
+  .dark{background:var(--ink);color:var(--paper)}
+  .dark .sec-label{color:rgba(244,241,234,.5)}
+  .dark h2{color:var(--paper)}
+  .dark .lead{color:rgba(244,241,234,.62)}
+  .inc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 40px}
+  .inc{display:flex;gap:14px;padding:17px 0;border-bottom:1px solid var(--line-light);font-size:.99rem}
+  .inc span.tick{color:var(--accent);font-weight:700;flex-shrink:0;line-height:1.6}
+
+  /* pricing */
+  .price-card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:44px 40px;max-width:520px;margin:0 auto;text-align:center;
+  }
+  .price-tag{font-size:3.4rem;font-weight:800;letter-spacing:-.05em;line-height:1;margin:0}
+  .price-tag small{font-size:1rem;font-weight:500;letter-spacing:-.01em;color:var(--muted)}
+  .price-sub{font-size:.95rem;color:var(--muted);margin:14px 0 26px}
+  .price-list{list-style:none;padding:0;margin:0 0 30px;text-align:left}
+  .price-list li{display:flex;gap:12px;padding:9px 0;font-size:.96rem;border-bottom:1px solid var(--line)}
+  .price-list li:last-child{border-bottom:0}
+  .price-list .tick{color:#1F7A3D;font-weight:700}
+
+  /* faq */
+  .faq{max-width:760px}
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{
+    cursor:pointer;font-weight:600;font-size:1.02rem;letter-spacing:-.02em;
+    list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-size:1.3rem;color:var(--muted);font-weight:400;flex-shrink:0}
+  details[open] summary:after{content:"\2013"}
+  details p{margin:14px 0 0;color:var(--muted);font-size:.97rem;max-width:62ch}
+
+  /* contact */
+  .contact{background:var(--ink);color:var(--paper);text-align:center;padding:100px 0}
+  .contact h2{margin:0 auto 16px;max-width:22ch;color:var(--paper)}
+  .contact p{color:rgba(244,241,234,.62);margin:0 0 32px;font-size:1.02rem}
+  .phone-big{
+    display:inline-block;font-size:clamp(1.5rem,4vw,2.4rem);font-weight:800;
+    letter-spacing:-.04em;text-decoration:none;color:var(--accent);margin-bottom:10px;
+  }
+  .area{font-size:13.5px;color:rgba(244,241,234,.42);margin-top:26px}
+
+  /* footer */
+  footer{background:var(--ink);color:rgba(244,241,234,.5);padding:30px 0 40px;border-top:1px solid var(--line-light);font-size:13px}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .foot strong{color:var(--paper);font-weight:700;letter-spacing:-.02em}
+
+  @media (max-width:860px){
+    .proof-card{grid-template-columns:1fr}
+    .proof-shot{padding:28px}
+    .steps{grid-template-columns:1fr}
+    .inc-grid{grid-template-columns:1fr}
+    .navlinks{display:none}
+    .hero{padding:64px 0 72px}
+    section{padding:64px 0}
+    .price-card{padding:34px 24px}
+    .contact{padding:72px 0}
+    h1{max-width:none}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 18px}
+    .nav{height:60px;gap:10px}
+    .brand{font-size:14.5px}
+    .btn{padding:10px 14px;font-size:13px}
+    .hero{padding:52px 0 62px}
+    .proof-body{padding:26px 22px}
+    .proof-shot{padding:20px}
+    .step{padding:24px 20px}
+    .price-tag{font-size:2.9rem}
+    .contact h2{font-size:1.7rem}
+    .phone-big{font-size:1.45rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">South Bend Sites Co.</a>
+    <nav class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-ink" href="tel:+15856394806">(585) 639-4806</a>
+  </div>
+</header>
+
+<div id="top" class="hero">
+  <div class="wrap">
+    <span class="eyebrow">South Bend, Indiana</span>
+    <h1>We build the site <span class="serif">before</span> you pay for it.</h1>
+    <p>Custom websites for South Bend businesses that don't have one. We build it, put it live, and send you the link. You decide after you've seen it.</p>
+    <div class="cta-row">
+      <a class="btn btn-accent" href="#work">See one we built</a>
+      <a class="btn btn-ghost" href="sms:+15856394806">Text us</a>
+    </div>
+    <div class="hero-note">$99 a month. Nothing upfront. No contract. Cancel any time.</div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-label">Proof</div>
+    <h2>Look at one before you decide.</h2>
+    <p class="lead">Black Oak Heating &amp; Cooling had no website at all. We built this, and it's live right now. Real business, real phone number, real services. Open it on your phone and see what $99 a month actually buys.</p>
+    <div class="proof-card">
+      <div class="proof-shot">
+        <div class="shot-inner">
+          <div class="shot-brand">Black Oak Heating &amp; Cooling</div>
+          <p class="shot-h">No heat? We can be there today.</p>
+          <p class="shot-p">Furnace and AC repair across South Bend and Mishawaka. Same day service, honest pricing.</p>
+          <span class="shot-pill">Call (574) 413-8552</span>
+        </div>
+      </div>
+      <div class="proof-body">
+        <h3>Black Oak Heating &amp; Cooling</h3>
+        <p>A live site built for a South Bend HVAC company that was invisible online. Phone first, built for a thumb, no clutter.</p>
+        <a class="textlink" href="https://steve8g.github.io/local-sites/black-oak-heating/">Open the live site &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-label">How it works</div>
+    <h2>Three steps. No meetings.</h2>
+    <div class="steps">
+      <article class="step">
+        <div class="step-n">1</div>
+        <h3>We build it</h3>
+        <p>We find a business in town that needs a site, build one, and put it live. No deposit, no meeting, no risk to you.</p>
+      </article>
+      <article class="step">
+        <div class="step-n">2</div>
+        <h3>You look at it</h3>
+        <p>You get the link. Open it on your phone. If it does the job, we talk. If it doesn't, nothing happens and you owe nothing.</p>
+      </article>
+      <article class="step">
+        <div class="step-n">3</div>
+        <h3>It stays live</h3>
+        <p>$99 a month covers hosting, security, and edits when your hours or prices change. Stop paying and it comes down.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-label">What you get</div>
+    <h2>A real site, not a template with your logo dropped in.</h2>
+    <p class="lead">Most local business sites fail because they're built for a desktop and written by someone who has never spoken to a customer. Ours are built for a phone and written in plain language.</p>
+    <div class="inc-grid">
+      <div class="inc"><span class="tick">&#10003;</span><span>A custom design built around your business</span></div>
+      <div class="inc"><span class="tick">&#10003;</span><span>Fast on a phone, where nearly everyone finds you</span></div>
+      <div class="inc"><span class="tick">&#10003;</span><span>Your services, hours and service area in plain words</span></div>
+      <div class="inc"><span class="tick">&#10003;</span><span>Click to call and click to text in one tap</span></div>
+      <div class="inc"><span class="tick">&#10003;</span><span>Edits included when your hours or prices change</span></div>
+      <div class="inc"><span class="tick">&#10003;</span><span>Hosting and security handled for you</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-label" style="text-align:center">Pricing</div>
+    <h2 style="text-align:center;margin-left:auto;margin-right:auto;max-width:24ch">One price. No surprises.</h2>
+    <div class="price-card">
+      <p class="price-tag">$99<small> / month</small></p>
+      <p class="price-sub">Nothing to start. No setup fee. No contract.</p>
+      <ul class="price-list">
+        <li><span class="tick">&#10003;</span><span>Design, build and launch at no cost</span></li>
+        <li><span class="tick">&#10003;</span><span>Hosting and SSL included</span></li>
+        <li><span class="tick">&#10003;</span><span>Unlimited edits to text, hours and prices</span></li>
+        <li><span class="tick">&#10003;</span><span>Cancel any time, no penalty</span></li>
+      </ul>
+      <a class="btn btn-accent" href="tel:+15856394806" style="width:100%">Call or text (585) 639-4806</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap faq">
+    <div class="sec-label">Questions</div>
+    <h2>The things people ask.</h2>
+    <details>
+      <summary>Do I own the website?</summary>
+      <p>The words, photos and information are yours. We host and maintain the site for as long as you're a customer, and if you ever leave, you can take your content with you.</p>
+    </details>
+    <details>
+      <summary>What if I already have a website?</summary>
+      <p>Then we're probably not a fit. We build for businesses that don't have one yet, because that's where we can do the most good.</p>
+    </details>
+    <details>
+      <summary>How fast does it happen?</summary>
+      <p>Days, not weeks. Most sites are live within a week of us deciding to build one for you.</p>
+    </details>
+    <details>
+      <summary>What if I need changes later?</summary>
+      <p>Included. Text us with what changed and it gets done.</p>
+    </details>
+    <details>
+      <summary>Can I cancel?</summary>
+      <p>Any time. There's no contract, and the site comes down when you stop paying.</p>
+    </details>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's get your business a website.</h2>
+    <p>Call or text. You'll get a real answer about whether this makes sense for you.</p>
+    <a class="phone-big" href="tel:+15856394806">(585) 639-4806</a>
+    <div><a class="btn btn-accent" href="sms:+15856394806">Send a text</a></div>
+    <div class="area">Serving South Bend, Mishawaka, Granger, Elkhart and the surrounding area.</div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span><strong>South Bend Sites Co.</strong> &nbsp; Websites for local businesses in northern Indiana.</span>
+    <span><a href="tel:+15856394806" style="text-decoration:none">(585) 639-4806</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
